@@ -17,15 +17,21 @@ export default function LoginScreen() {
     const [modoCadastro, setModoCadastro] = useState(false);
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
+    const [confirmarSenha, setConfirmarSenha] = useState("");
 
     function handleSubmit() {
-        if (!email.trim() || !senha.trim()) {
+        if (!email.trim() || !senha.trim() || (modoCadastro && ! confirmarSenha.trim())) {
             Alert.alert("Erro", "Por favor, preencha todos os campos.");
             return;
         }
 
         if (modoCadastro && senha.length < 6) {
             Alert.alert("Senha muito curta", "A senha deve ter no mínimo 6 caracteres.");
+            return;
+        }
+
+        if (modoCadastro && senha !== confirmarSenha) {
+            Alert.alert("Senhas não coincidem", "Por favor, confirme sua senha.");
             return;
         }
 
@@ -97,22 +103,42 @@ export default function LoginScreen() {
                         onChangeText={setSenha}
                     />
 
+                    {modoCadastro && (
+                        <>
+                            <Text style={styles.label}>
+                                Confirmar senha
+                            </Text>
+
+                            <TextInput
+                               style={styles.input}
+                               placeholder="Digite sua senha novamente"
+                               placeholderTextColor="#a993a3"
+                               secureTextEntry
+                               value={confirmarSenha}
+                               onChangeText={setConfirmarSenha}
+                            />
+                        </>
+                    )}
+
                     <TouchableOpacity
                         style={styles.botao}
                         onPress={handleSubmit}
                         activeOpacity={0.8}>
                         <Text style={styles.textoBotao}>
-                            {modoCadastro ? "Criar minha conta" : "Entrar"}
+                            {modoCadastro ? "Cadastrar-se" : "Entrar"}
                         </Text>
                     </TouchableOpacity>
 
                     <View style={styles.linhaCadastro}>
                         <Text style={styles.textoCadastro}>
-                            {modoCadastro ? "Já tem uma conta?" : "Ainda não tem uma conta? "}
+                            {modoCadastro ? "Já tem uma conta? " : "Ainda não tem uma conta? "}
                         </Text>
 
                         <TouchableOpacity
-                            onPress={() => setModoCadastro(!modoCadastro)}>
+                            onPress={() => {
+                                setModoCadastro(!modoCadastro);
+                                setConfirmarSenha("");
+                            }}>
                             <Text style={styles.linkCadastro}>
                                 {modoCadastro ? "Entrar" : "Cadastre-se"}
                             </Text>
@@ -137,11 +163,16 @@ const styles = StyleSheet.create({
     },
     voltar: {
         alignSelf: "flex-start",
-        paddingVertical: 40,
-        paddingHorizontal: 12,
+        paddingVertical: 9,
+        paddingHorizontal: 13,
+        borderWidth: 1,
+        borderColor: "#e9d0e4",
+        backgroundColor: "#f5dff0",
+        borderRadius: 12, 
+        marginTop: 30,
     },
     textoVoltar: {
-        color: "#8E4F43",
+        color: "#da65bf",
         fontSize: 16,
         fontWeight: "600",
     },

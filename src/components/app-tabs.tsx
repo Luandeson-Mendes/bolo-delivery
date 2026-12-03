@@ -21,7 +21,7 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Explorar</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           src={require('@/assets/images/tabIcons/explore.png')}
           renderingMode="template"
@@ -29,7 +29,8 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="login">
-        <NativeTabs.Trigger.Label>Entrar</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Conta</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger.Icon md="person" sf="person.crop.circle" />
       </NativeTabs.Trigger>
     </NativeTabs>
   );

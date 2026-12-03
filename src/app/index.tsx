@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useRouter } from "expo-router";
 import {
   ScrollView,
@@ -8,11 +9,36 @@ import {
 } from "react-native";
 
 import FoodCard from "../components/FoodCard";
-import { foods } from "../constants/foods";
+import { foods } from "../components/foods";
+type Food = (typeof foods) [number];
+type CartItem = Food & {
+  quantity: number;
+};
 export default function HomeScreen() {
+  const [cart, setCart] = useState<CartItem[]>([]);
+  function addToCart(food: Food) {
+    setCart((current) => {
+      const existingItem = current.find(
+        (item) => item.id === food.id
+      );
+      if (existingItem) {
+        return current.map((item) =>
+          item.id === food.id ? {... item, quantity: item.quantity +1} : item
+        );
+      }
+
+      return [...current, {...food, quantity: 1 }];
+    });
+  }
+  const cartCount = cart.reduce(
+    (total, item) => total + item.quantity, 0
+  );
   const router = useRouter();
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView 
+      style={styles.container}
+      contentContainerStyle={styles.contentContainer}
+    >
 
         <View style={styles.header}>
         <TouchableOpacity
@@ -24,6 +50,10 @@ export default function HomeScreen() {
               Entrar
             </Text>
         </TouchableOpacity>
+
+        <Text className = "mt-2 text-base font-bold text-orange-500">
+          Itens no carrinho: {cartCount}
+        </Text>
 
         <Text style={styles.title}>
           O que deseja comer hoje?
@@ -58,12 +88,12 @@ export default function HomeScreen() {
 
         <TouchableOpacity style={styles.category}>
           <Text style={styles.emoji}>🍔</Text>
-          <Text>Burger</Text>
+          <Text>Bolo</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.category}>
           <Text style={styles.emoji}>🍕</Text>
-          <Text>Pizza</Text>
+          <Text>Bolo de Pote</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.category}>
@@ -73,11 +103,76 @@ export default function HomeScreen() {
 
       </View>
 
+      <Text style={styles.sectionTitle}>Produtos Disponíveis</Text>
+
+      <View style={styles.products}>
+        {foods.map((food) => (
+          <FoodCard
+            key = {food.id}
+            name = {food.name}
+            price = {food.price}
+            image = {food.image}
+            onAdd = {() => addToCart(food)}
+          />
+        ))}
+      </View>
+
+      <View className="mt-8">
+        <Text className = "mb-4 text-2xl font-bold">
+          Carrinho
+        </Text>
+        {cart.length === 0 ? (
+          <Text className="text-gray-500">
+            Seu carrinho está vazio.
+          </Text>
+        ) : (
+          <>
+            {cart.map((item) => (
+              <View
+                key={item.id}
+                className="mb-3 flex-row items-center justify-between rounded-xl bg-gray-100 p-4">
+                <View className="flex-1">
+                  <Text className="font-bold">
+                    {item.name}
+                  </Text>
+                  <Text className="text-gray-500">
+                    Quantidade: {item.quantity}
+                  </Text>
+                </View>
+                <Text className="font-bold text-orange-500">
+                  R$ {(item.price * item.quantity)
+                      .toFixed(2)
+                      .replace(".", ",")}
+                </Text>
+              </View>
+            ))}
+
+            <Text className="mt-3 text-right text-xl font-bold">
+              Total: R$ {cart.reduce(
+                (total, item) =>
+                  total + item.price * item.quantity, 0
+              ).toFixed(2).replace(".", ",")}
+            </Text>
+          </>
+        )}
+      </View>
+
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+
+  contentContainer: {
+    paddingBottom: 65,
+  },
+
+  products: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    paddingBottom: 30,
+  },
 
   container: {
     flex: 1,
