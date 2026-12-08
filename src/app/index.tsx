@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCart } from "../components/cart-context";
 import { useRouter } from "expo-router";
 import {
   ScrollView,
@@ -6,33 +6,21 @@ import {
   Text,
   TouchableOpacity,
   View,
+  Image,
 } from "react-native";
 
 import FoodCard from "../components/FoodCard";
 import { foods } from "../components/foods";
-type Food = (typeof foods) [number];
-type CartItem = Food & {
-  quantity: number;
-};
 export default function HomeScreen() {
-  const [cart, setCart] = useState<CartItem[]>([]);
-  function addToCart(food: Food) {
-    setCart((current) => {
-      const existingItem = current.find(
-        (item) => item.id === food.id
-      );
-      if (existingItem) {
-        return current.map((item) =>
-          item.id === food.id ? {... item, quantity: item.quantity +1} : item
-        );
-      }
-
-      return [...current, {...food, quantity: 1 }];
-    });
-  }
-  const cartCount = cart.reduce(
-    (total, item) => total + item.quantity, 0
-  );
+  const {
+    cart,
+    cartCount,
+    cartTotal,
+    addToCart,
+    decreaseQuantity,
+    removeFromCart,
+    clearCart,
+  } = useCart();
   const router = useRouter();
   return (
     <ScrollView 
@@ -130,29 +118,81 @@ export default function HomeScreen() {
             {cart.map((item) => (
               <View
                 key={item.id}
-                className="mb-3 flex-row items-center justify-between rounded-xl bg-gray-100 p-4">
-                <View className="flex-1">
+                className="mb-3 flex-row items-center rounded-xl bg-gray-100 p-3"
+              >
+                {/* Imagem do produto */}
+                <Image
+                  source={item.image}
+                  style={{
+                    width: 76,
+                    height: 76,
+                    resizeMode: "contain",
+                  }}
+                />
+
+                {/* Informações e controles */}
+                <View className="ml-3 flex-1">
                   <Text className="font-bold">
                     {item.name}
                   </Text>
-                  <Text className="text-gray-500">
-                    Quantidade: {item.quantity}
+
+                  <Text className="mt-1 text-sm text-gray-500">
+                    R$ {item.price.toFixed(2).replace(".", ",")} cada
                   </Text>
+
+                  <View className="mt-3 flex-row items-center justify-between">
+                    <View className="flex-row items-center gap-3">
+                      <TouchableOpacity
+                        onPress={() => decreaseQuantity(item.id)}
+                        className="rounded-lg bg-white px-3 py-2"
+                      >
+                        <Text className="text-lg font-bold">−</Text>
+                      </TouchableOpacity>
+
+                      <Text className="font-bold">
+                        {item.quantity}
+                      </Text>
+
+                      <TouchableOpacity
+                        onPress={() => addToCart(item)}
+                        className="rounded-lg bg-white px-3 py-2"
+                      >
+                        <Text className="text-lg font-bold">+</Text>
+                      </TouchableOpacity>
+                    </View>
+
+                    <Text className="font-bold text-orange-500">
+                      R$ {(item.price * item.quantity)
+                        .toFixed(2)
+                        .replace(".", ",")}
+                    </Text>
+                 </View>
+
+                  <TouchableOpacity
+                    onPress={() => removeFromCart(item.id)}
+                    className="mt-3 self-end"
+                  >
+                    <Text className="font-bold text-red-500">
+                      Remover produto
+                    </Text>
+                  </TouchableOpacity>
                 </View>
-                <Text className="font-bold text-orange-500">
-                  R$ {(item.price * item.quantity)
-                      .toFixed(2)
-                      .replace(".", ",")}
-                </Text>
               </View>
             ))}
+            
 
             <Text className="mt-3 text-right text-xl font-bold">
-              Total: R$ {cart.reduce(
-                (total, item) =>
-                  total + item.price * item.quantity, 0
-              ).toFixed(2).replace(".", ",")}
+              Total: R$ {cartTotal.toFixed(2).replace(".", ",")}
             </Text>
+
+            <TouchableOpacity
+              onPress={clearCart}
+              className="mt-4 self-end rounded-xl bg-red-100 px-4 py-3"
+            >
+              <Text className="font-bold text-red-600">
+                Esvaziar carrinho
+              </Text>
+            </TouchableOpacity>
           </>
         )}
       </View>
