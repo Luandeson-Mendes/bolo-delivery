@@ -1,89 +1,108 @@
+Diário de Desenvolvimento — Bolo Delivery
+
 Estudante: Luandeson Mendes
 Disciplina: Linguagem de Script
 Professor: Carlos Nascimento
-Tecnologias principais: React Native, Expo e JavaScript
-Estado do projeto: Fase inicial de desenvolvimento
-
----
+Tecnologias: React Native, Expo, TypeScript, NativeWind e Appwrite.
 
 Registro 01 — Criação do projeto
 
-Data: 25–26 de outubro de 2026
+Data: 25 e 26 de outubro de 2026
 
-Objetivo
+O que foi realizado:
 
-Criar a estrutura inicial do aplicativo móvel de delivery de bolos.
+- Criação do projeto utilizando Expo.
+- Instalação das dependências iniciais.
+- Configuração do ambiente de desenvolvimento.
+- Execução do aplicativo no Android utilizando Expo Go.
 
-O que foi realizado
+Utilização de IA: O ChatGPT foi utilizado para orientar a configuração inicial, explicar dependências e auxiliar na resolução de problemas.
 
-- Criação do projeto "bolo-delivery" utilizando o Expo.
-- Instalação das dependências iniciais pelo npm.
-- Verificação das dependências React, React Native e Expo.
-- Inicialização do servidor de desenvolvimento com "npx expo start".
-- Abertura do aplicativo no Android utilizando o Expo Go.
+Resultado: Projeto criado e executado com sucesso no celular.
 
-Tecnologias e recursos utilizados
-
-- Node.js e npm.
-- React e React Native.
-- Expo e Expo Go.
-- Visual Studio Code e terminal Linux.
-
-Utilização de inteligência artificial
-
-O ChatGPT foi utilizado como ferramenta de apoio para orientar a criação do projeto, explicar a função das dependências, sugerir comandos de terminal e ajudar a diagnosticar possíveis problemas durante a configuração.
-
-Os comandos foram executados no ambiente local, e o aplicativo foi aberto no celular para verificar o funcionamento inicial.
-
-Resultado
-
-O projeto Expo foi criado e executado no dispositivo Android.
-
-Pendências
-
-- Organizar a estrutura definitiva de arquivos.
-- Implementar as telas e funcionalidades exigidas pela atividade.
-- Investigar os avisos de dependências, quando necessário.
-
----
-
-Registro 02 — Primeiros experimentos com a interface
+Registro 02 — Primeiras interfaces
 
 Data: 26 de outubro de 2026
 
-Objetivo
+O que foi realizado:
 
-Começar a desenvolver a interface do aplicativo e experimentar a organização dos elementos visuais.
+- Criação das primeiras telas do aplicativo.
+- Experimentação com componentes do React Native.
+- Implementação inicial de botões, formulários e navegação.
+- Utilização de estados e eventos para interações.
 
-O que foi realizado
+Utilização de IA: O ChatGPT auxiliou na criação de exemplos, explicação dos componentes e identificação de erros no código.
 
-- Criação e edição de componentes de interface.
-- Utilização de elementos como "View", "Text", "ScrollView" e "TouchableOpacity".
-- Definição de estilos com "StyleSheet.create()".
-- Experimentação de botões e de uma estrutura inicial de navegação entre telas.
+Resultado: Primeira versão da interface desenvolvida, ainda em fase experimental.
 
-Tecnologias e conceitos utilizados
+Registro 03 — Migração para TypeScript
 
-- Componentes funcionais em React Native.
-- JSX.
-- Estilização por meio de "StyleSheet".
-- Eventos de toque com "TouchableOpacity".
-- Estado local com "useState" em uma proposta inicial de interface.
+Data: Conferir histórico de commits do GitHub.
 
-Utilização de inteligência artificial
+O que foi realizado:
 
-O ChatGPT foi utilizado para sugerir exemplos de interface, explicar componentes React Native e orientar a conexão entre telas. Também foi utilizado para ajudar a identificar um possível erro de sintaxe relacionado ao uso de vírgula em um valor decimal de JavaScript.
+- Conversão do projeto de JavaScript para TypeScript.
+- Adaptação dos arquivos e componentes para a nova linguagem.
+- Organização da estrutura do projeto.
+- Configuração do Expo SDK 57 e ajustes necessários para o funcionamento do aplicativo.
 
-As sugestões foram utilizadas como apoio ao desenvolvimento. Os trechos de código precisam ser revisados, compreendidos e adaptados pelo estudante antes de serem considerados parte definitiva do aplicativo.
+Utilização de IA: O ChatGPT auxiliou na conversão dos arquivos, identificação de erros e explicação dos recursos do TypeScript.
 
-Resultado
+Resultado: Projeto adaptado para TypeScript e funcionando com a nova estrutura.
 
-Foram realizados experimentos com a tela inicial e com uma proposta de formulário de login. O desenvolvimento ainda está em andamento, e não há confirmação de que todas as alterações mais recentes estejam funcionando corretamente.
+Registro 04 — Catálogo de produtos e carrinho
 
-Pendências
+Data: Conferir histórico de commits do GitHub.
 
-- Verificar e corrigir os possíveis erros na implementação atual.
-- Definir a interface final de acordo com o tema de delivery de bolos.
-- Implementar e testar o cardápio, a pesquisa, o carrinho e a finalização do pedido.
-- Organizar a estrutura definitiva de arquivos e componentes.
-- Investigar possíveis problemas de integração com outras tecnologias ou serviços.
+O que foi realizado:
+
+- Criação do catálogo com oito opções de bolos.
+- Desenvolvimento de cartões reutilizáveis para os produtos.
+- Implementação do carrinho de compras.
+- Adição de controles para aumentar, diminuir e remover produtos.
+- Cálculo automático das quantidades e do valor total.
+- Compartilhamento do estado do carrinho entre as telas.
+
+Utilização de IA: O ChatGPT auxiliou na implementação das funcionalidades, organização dos componentes e correção de problemas.
+
+Resultado: Catálogo e carrinho implementados com atualização automática dos valores.
+
+Registro 05 — Autenticação e perfil do usuário
+
+Data: Conferir histórico de commits do GitHub.
+
+O que foi realizado:
+
+- Integração com o Appwrite.
+- Implementação de cadastro, login e encerramento de sessão.
+- Criação da recuperação de senha por código enviado por e-mail.
+- Implementação da alteração da foto de perfil.
+
+Utilização de IA: O ChatGPT auxiliou na configuração do Appwrite, integração com o aplicativo e resolução de erros.
+
+Resultado: Funcionalidades de autenticação e personalização do perfil implementadas e testadas.
+
+Registro 06 — Pesquisa e ajustes visuais
+
+Data: Conferir histórico de commits do GitHub.
+
+O que foi realizado:
+
+- Implementação da pesquisa de produtos por nome.
+- Ajustes para permitir pesquisas sem diferenciar letras maiúsculas, minúsculas e acentos.
+- Padronização visual das abas Início e Explorar.
+- Definição da identidade visual com tons de rosa.
+- Ajustes nos cartões, espaçamentos e organização do carrinho.
+- Atualização dos nomes das abas de navegação.
+
+Utilização de IA: O ChatGPT foi utilizado como apoio na melhoria da interface, correção de estilos e revisão do código.
+
+Resultado: Interface padronizada e funcionalidades de pesquisa e carrinho integradas às telas.
+
+---
+
+Observação final
+
+O ChatGPT foi utilizado durante o desenvolvimento como ferramenta de apoio para explicações, sugestões de código, identificação de erros e implementação de funcionalidades. As alterações foram aplicadas e testadas no ambiente de desenvolvimento pelo estudante.
+
+O projeto foi versionado utilizando Git e disponibilizado no GitHub.
