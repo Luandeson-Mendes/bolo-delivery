@@ -84,50 +84,6 @@ export default function ExploreScreen() {
         )}
       </View>
 
-      {/* Catálogo de produtos */}
-      <View style={styles.catalogHeader}>
-        <Text style={styles.sectionTitle}>
-          Nossos produtos
-        </Text>
-
-        <Text style={styles.productCount}>
-          {filteredFoods.length} produtos
-        </Text>
-      </View>
-
-      <View style={styles.products}>
-        {filteredFoods.length > 0 ? (
-          filteredFoods.map((food) => (
-            <FoodCard
-              key={food.id}
-              name={food.name}
-              price={food.price}
-              image={food.image}
-              onAdd={() => addToCart(food)}
-            />
-          ))
-        ) : (
-          <View style={styles.emptySearch}>
-            <Text style={styles.emptySearchTitle}>
-              Nenhum produto encontrado
-            </Text>
-
-            <Text style={styles.emptySearchText}>
-              Tente pesquisar por outro nome.
-            </Text>
-
-            <TouchableOpacity
-              onPress={() => setSearchText("")}
-              style={styles.clearButton}
-            >
-              <Text style={styles.clearButtonText}>
-                Limpar pesquisa
-              </Text>
-            </TouchableOpacity>
-          </View>
-        )}
-      </View>
-
       {/* Carrinho compartilhado */}
       <View style={styles.cartSection}>
         <View style={styles.cartHeader}>
@@ -248,6 +204,50 @@ export default function ExploreScreen() {
           </>
         )}
       </View>
+
+      {/* Catálogo de produtos */}
+      <View style={styles.catalogHeader}>
+        <Text style={styles.sectionTitle}>
+          Nossos produtos
+        </Text>
+
+        <Text style={styles.productCount}>
+          {filteredFoods.length} produtos
+        </Text>
+      </View>
+
+      <View style={styles.products}>
+        {filteredFoods.length > 0 ? (
+          filteredFoods.map((food) => (
+            <FoodCard
+              key={food.id}
+              name={food.name}
+              price={food.price}
+              image={food.image}
+              onAdd={() => addToCart(food)}
+            />
+          ))
+        ) : (
+          <View style={styles.emptySearch}>
+            <Text style={styles.emptySearchTitle}>
+              Nenhum produto encontrado
+            </Text>
+
+            <Text style={styles.emptySearchText}>
+              Tente pesquisar por outro nome.
+            </Text>
+
+            <TouchableOpacity
+              onPress={() => setSearchText("")}
+              style={styles.clearButton}
+            >
+              <Text style={styles.clearButtonText}>
+                Limpar pesquisa
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      </View>
     </ScrollView>
   );
 }
@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
   },
 
   contentContainer: {
-    paddingBottom: 90,
+    paddingBottom: 42,
   },
 
   header: {
@@ -366,7 +366,8 @@ const styles = StyleSheet.create({
   },
 
   cartSection: {
-    marginTop: 30,
+    marginTop: 10,
+    marginBottom: 25,
   },
 
   cartHeader: {
@@ -525,4 +526,4 @@ const styles = StyleSheet.create({
     color: "#C44D63",
     fontWeight: "bold",
   },
-}); 
+});
