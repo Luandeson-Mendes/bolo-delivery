@@ -1,53 +1,77 @@
 import {
-    Image,
-    ImageSourcePropType,
-    Text,
-    TouchableOpacity,
-    View,
+  Image,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
+import type { ImageSourcePropType } from "react-native";
+
 type FoodCardProps = {
-    name: string;
-    price: number;
-    image: ImageSourcePropType;
-    onAdd: () => void;
+  name: string;
+  price: number;
+  image: ImageSourcePropType;
+  onAdd: () => void;
 };
 
-export default function FoodCard ({
-    name,
-    price,
-    image,
-    onAdd,
-}:FoodCardProps){
-    return(
-    <View className="mb-5 w-[48%] h-[330px] flex flex-col rounded-2xl bg-orange-50 p-4">
-        <Image
-            source = {image}
-            style = {{ 
-                width: "100%", 
-                height: 140, 
-                resizeMode: "contain", 
-            }}
-        />
+export default function FoodCard({
+  name,
+  price,
+  image,
+  onAdd,
+}: FoodCardProps) {
+  return (
+    <View
+        className="mb-5 flex h-[20%] w-[48%] flex-col rounded-2xl border border-[#F1D3E0] bg-white p-4"
+        style={{
+            elevation: 2,
+            shadowColor: "#663D50",
+            shadowOffset: {
+            width: 0,
+            height: 2,
+            },
+            shadowOpacity: 0.10,
+            shadowRadius: 4,
+        }}>
 
-        <Text
-            numberOfLines={2}
-            style={{ height: 52, textAlignVertical: "center" }} 
-            className="mt-3 text-lg font-bold">
-            {name}
-        </Text>
+      {/* Imagem do produto */}
+      <Image
+        source={image}
+        style={{
+          width: "100%",
+          height: 140,
+          resizeMode: "contain",
+        }}
+      />
 
-        <Text className="mt-1 font-bold text-orange-500">
-            R$ {price.toFixed(2)}
-        </Text>
+      {/* Nome do produto */}
+      <Text
+        numberOfLines={2}
+        style={{
+          height: 52,
+          textAlignVertical: "center",
+        }}
+        className="mt-3 text-lg font-bold text-[#663D50]"
+      >
+        {name}
+      </Text>
 
-    <TouchableOpacity 
-    onPress={onAdd}
-    className="mt-auto rounded-xl bg-orange-500 py-3">
+      {/* Preço */}
+      <Text className="mt-1 font-bold text-[#BD6689]">
+        R$ {price.toFixed(2)}
+      </Text>
+
+      {/* Botão de adicionar */}
+      <TouchableOpacity
+        onPress={onAdd}
+        activeOpacity={0.8}
+        className="mt-auto rounded-xl bg-[#BD6689] py-3"
+      >
         <Text className="text-center font-bold text-white">
-            Adicionar
+          Adicionar
         </Text>
-    </TouchableOpacity>
+      </TouchableOpacity>
+
     </View>
-    );
+  );
 }
