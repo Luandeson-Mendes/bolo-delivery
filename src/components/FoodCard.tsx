@@ -22,18 +22,18 @@ export default function FoodCard({
 }: FoodCardProps) {
   return (
     <View
-        className="mb-5 flex h-[20%] w-[48%] flex-col rounded-2xl border border-[#F1D3E0] bg-white p-4"
-        style={{
-            elevation: 2,
-            shadowColor: "#663D50",
-            shadowOffset: {
-            width: 0,
-            height: 2,
-            },
-            shadowOpacity: 0.10,
-            shadowRadius: 4,
-        }}>
-
+      className="mb-5 flex w-[48%] flex-col rounded-2xl border border-[#F1D3E0] bg-white p-4"
+      style={{
+        elevation: 2,
+        shadowColor: "#663D50",
+        shadowOffset: {
+          width: 0,
+          height: 2,
+        },
+        shadowOpacity: 0.10,
+        shadowRadius: 4,
+      }}
+    >
       {/* Imagem do produto */}
       <Image
         source={image}
@@ -58,7 +58,7 @@ export default function FoodCard({
 
       {/* Preço */}
       <Text className="mt-1 font-bold text-[#BD6689]">
-        R$ {price.toFixed(2)}
+        R$ {price.toFixed(2).replace(".", ",")}
       </Text>
 
       {/* Botão de adicionar */}
@@ -71,7 +71,6 @@ export default function FoodCard({
           Adicionar
         </Text>
       </TouchableOpacity>
-
     </View>
   );
 }

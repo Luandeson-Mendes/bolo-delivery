@@ -84,7 +84,7 @@ export default function ExploreScreen() {
         )}
       </View>
 
-      {/* Carrinho compartilhado */}
+       {/* Carrinho compartilhado */}
       <View style={styles.cartSection}>
         <View style={styles.cartHeader}>
           <Text style={styles.sectionTitle}>
@@ -142,7 +142,7 @@ export default function ExploreScreen() {
                         style={styles.quantityButton}
                       >
                         <Text style={styles.quantityButtonText}>
-                          −
+                          -
                         </Text>
                       </TouchableOpacity>
 
